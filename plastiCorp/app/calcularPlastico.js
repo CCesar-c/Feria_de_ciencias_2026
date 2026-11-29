@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState } from "react";
 import { ScrollView, View, Text, Keyboard } from "react-native";
 import estilo from "../style/global";
 import AntDesign from "@expo/vector-icons/AntDesign";
@@ -15,7 +15,7 @@ import Input from "../components/Input";
 import PreguntaModulo from "../simple_code/PreguntaModulo";
 
 export default function calcularPlastico() {
-  const [largura, setLargura] = useState(350)
+  const [largura, setLargura] = useState(350);
   const [heightHidden, setHeightHidden] = useState(10);
   Keyboard.addListener("keyboardDidShow", () => {
     setHeightHidden(Keyboard.metrics().height);
@@ -273,8 +273,8 @@ export default function calcularPlastico() {
             <View
               onLayout={(e) => {
                 const { width } = e.nativeEvent.layout;
-                setLargura(width * 0.9)
-                console.log(largura)
+                setLargura(width * 0.9);
+                console.log(largura);
               }}
               style={{
                 height: "stretch",
