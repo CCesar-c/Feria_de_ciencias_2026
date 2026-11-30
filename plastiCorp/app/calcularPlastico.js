@@ -311,8 +311,6 @@ export default function calcularPlastico() {
                 width={largura}
               />
             </View>
-
-
             <View
               style={{
                 height: "stretch",
