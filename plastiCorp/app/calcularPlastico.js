@@ -288,7 +288,7 @@ export default function calcularPlastico() {
               }}
             >
               <Text style={[estilo.textito, { backgroundColor: "white", borderRadius: 10, color: "black", textAlign: "center" }]}>
-                Quantidade de plastico por dia
+                Quantidade de plastico por dia geral:
               </Text>
               <PieChart
                 data={data}
@@ -326,7 +326,7 @@ export default function calcularPlastico() {
               }}
             >
               <Text style={[estilo.textito, { backgroundColor: "white", borderRadius: 10, color: "black", textAlign: "center" }]}>
-                Quantidade de plastico por mes do que sobrou
+                Quantidade de plastico por mes do que sobrou no seu corpo:
               </Text>
               <LineChart
                 data={dataLine}
