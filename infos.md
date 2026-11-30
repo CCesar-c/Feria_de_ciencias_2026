@@ -19,6 +19,7 @@ Opción en la App	Partículas por Litro (L)	Justificación Científica / Coheren
 Água Filtrada / Vidro	2 partículas / L	Promedio entre carbón activado (~9/L), ultrafiltración (~1,75/L) y ósmosis inversa (~0/L).
 
 
+     
 Módulo 2: Alimentos e Envases
 
 
