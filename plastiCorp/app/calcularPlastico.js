@@ -214,7 +214,7 @@ export default function calcularPlastico() {
                   (tempAgua[1]?.state ? 5000 : 0) +
                   (tempAgua[2]?.state ? 17500 : 0) +
                   (tempAgua[3]?.state ? 2 : 0)) *
-                  litrosAgua +
+                litrosAgua +
                 comidaPlastico * 100 +
                 ((tempComida[0]?.state ? 130000 : 0) +
                   (tempComida[1]?.state ? 150 : 0) +
@@ -241,7 +241,8 @@ export default function calcularPlastico() {
               estilo.card,
               {
                 minHeight: "100%",
-                width: "stretch",
+                minWidth: "90%",
+                maxWidth: "90%",
                 alignItems: "center",
                 flexDirection: "column",
                 alignSelf: "center",

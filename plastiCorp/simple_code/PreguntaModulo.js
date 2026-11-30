@@ -18,7 +18,7 @@ function ChequeBoxUse({ texto, info = (value) => {}, id = "check" }) {
  * }} props
  */
 export default function PreguntaModulo({
-  flexdirectionend = "row",
+  flexdirectionend = "column",
   inputShow = true,
   titulo,
   subtitulos = [],
@@ -38,7 +38,6 @@ export default function PreguntaModulo({
           flex: 1,
           backgroundColor: "rgba(255,255,255, 0.5)",
           borderRadius: 10,
-          gap: 10,
           height: "stretch",
           minWidth: "90%",
           maxWidth: "90%",
@@ -70,8 +69,6 @@ export default function PreguntaModulo({
         style={{
           flex: 1,
           flexDirection: flexdirectionend,
-          gap: 15,
-          alignSelf: "baseline",
         }}
       >
         <View style={{ flex: 1, flexDirection: "column" }}>
