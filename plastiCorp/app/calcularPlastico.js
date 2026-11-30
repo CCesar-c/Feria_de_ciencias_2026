@@ -260,6 +260,7 @@ export default function calcularPlastico() {
                 {
                   alignSelf: "center",
                   textAlign: "center",
+                  color: "white",
                   margin: 5,
                 },
               ]}
@@ -267,15 +268,13 @@ export default function calcularPlastico() {
               Total de microplasticos que passarão seu corpo:
               <Text> {restPlatico}</Text>
             </Text>
-            <Text style={[estilo.textito, { alignSelf: "baseline", left: 15 }]}>
-              Quantidade de plastico por dia
-            </Text>
+
 
             <View
               onLayout={(e) => {
                 const { width } = e.nativeEvent.layout;
                 setLargura(width * 0.9);
-                console.log(largura);
+
               }}
               style={{
                 height: "stretch",
@@ -285,8 +284,12 @@ export default function calcularPlastico() {
                 borderWidth: 1,
                 padding: 20,
                 backgroundColor: "#14171C",
+                boxShadow: "0px 0px 8px 1px cyan"
               }}
             >
+              <Text style={[estilo.textito, { backgroundColor: "white", borderRadius: 10, color: "black", textAlign: "center" }]}>
+                Quantidade de plastico por dia
+              </Text>
               <PieChart
                 data={data}
                 labelKey="tipo"
@@ -300,17 +303,15 @@ export default function calcularPlastico() {
                 colors={["gray", "red"]}
                 arcLabels={{
                   minPercentage: 0,
-                  reservedWidth: 100,
+                  reservedWidth: 50,
                   formatLabel: ({ label, valueLabel }) =>
                     `${label}: ${valueLabel}`,
                 }}
-                height={300}
+                height={largura}
                 width={largura}
               />
             </View>
-            <Text style={[estilo.textito, { alignSelf: "baseline", left: 15 }]}>
-              Quantidade de plastico por mes do que sobrou
-            </Text>
+
 
             <View
               style={{
@@ -320,9 +321,13 @@ export default function calcularPlastico() {
                 borderRadius: 10,
                 borderWidth: 1,
                 padding: 20,
+                boxShadow: "0px 0px 8px 1px cyan",
                 backgroundColor: "#14171C",
               }}
             >
+              <Text style={[estilo.textito, { backgroundColor: "white", borderRadius: 10, color: "black", textAlign: "center" }]}>
+                Quantidade de plastico por mes do que sobrou
+              </Text>
               <LineChart
                 data={dataLine}
                 scrollable
@@ -352,11 +357,9 @@ export default function calcularPlastico() {
                 width={largura}
               />
             </View>
-            <Text style={[estilo.textito, { alignSelf: "baseline", left: 15 }]}>
-              Quantidade de plastico em kg em base do seu peso(kg)
-            </Text>
             <View
               style={{
+
                 height: "stretch",
                 minWidth: "90%",
                 maxWidth: "90%",
@@ -364,8 +367,14 @@ export default function calcularPlastico() {
                 borderWidth: 1,
                 padding: 20,
                 backgroundColor: "#14171C",
+                boxShadow: "0px 0px 8px 1px cyan"
+
               }}
             >
+              <Text style={[estilo.textito, { backgroundColor: "white", borderRadius: 10, color: "black", textAlign: "center" }]}>
+
+                Quantidade de plastico em kg em base do seu peso(kg)
+              </Text>
               <FontAwesome6
                 name="bottle-water"
                 color="white"
@@ -385,24 +394,27 @@ export default function calcularPlastico() {
             </View>
             <View
               style={{
+                flex: 1,
                 height: "stretch",
                 minWidth: "90%",
                 maxWidth: "90%",
                 padding: 20,
                 borderRadius: 10,
                 backgroundColor: "#14171C",
+                boxShadow: "0px 0px 8px 1px cyan"
+
               }}
             >
+              <Text style={[estilo.textito, { backgroundColor: "white", borderRadius: 10, color: "black", textAlign: "center" }]}>
+                O plástico acumulado no seu corpo equivale a quantos cartões de crédito:
+              </Text>
               <AntDesign
                 name="credit-card"
                 color="white"
                 size={150}
                 style={{ alignSelf: "center" }}
               />
-
               <Text style={estilo.textito}>
-                Quantidades de cartões de credito que consegue ser feito com o
-                plastico do seu corpo em:
                 {"\n- Dia: " + quantidade_cartoes_dia.toFixed(10) + "%"}
                 {"\n- Mes: " + (quantidade_cartoes_dia * 30).toFixed(10) + "%"}
                 {"\n- ano: " + (quantidade_cartoes_dia * 365).toFixed(10) + "%"}
