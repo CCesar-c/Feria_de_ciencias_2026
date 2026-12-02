@@ -15,14 +15,14 @@ import Input from "../components/Input";
 import PreguntaModulo from "../simple_code/PreguntaModulo";
 
 export default function calcularPlastico() {
-  const [largura, setLargura] = useState(350);
-  const [heightHidden, setHeightHidden] = useState(10);
   Keyboard.addListener("keyboardDidShow", () => {
     setHeightHidden(Keyboard.metrics().height);
   });
   Keyboard.addListener("keyboardDidHide", () => {
     setHeightHidden(0);
   });
+  const [largura, setLargura] = useState(350);
+  const [heightHidden, setHeightHidden] = useState(10);
   const AnimatedView = createAnimatedComponent(View);
   const [restPlatico, setRestPlatico] = useState(1);
   const [fadeIn, setfadeIn] = useState();
@@ -32,13 +32,19 @@ export default function calcularPlastico() {
   const [litrosAgua, setLitrosAgua] = useState(0);
   const [comidaPlastico, setComidaPlastico] = useState(0);
 
-  let restoMinimoPlastico = restPlatico * 0.01;
+  let tempAgua,
+    tempComida,
+    tempUtensilios,
+    resPlasticoTemp,
+    quantidade_cartoes_dia,
+    restoMinimoPlastico;
+  restoMinimoPlastico = restPlatico * 0.01;
+  quantidade_cartoes_dia = (restoMinimoPlastico / 8680000000) * 100;
 
   var data = [
     { tipo: "eliminado", valor: restPlatico * 0.99 },
     { tipo: "fica", valor: restPlatico * 0.01 },
   ];
-  let tempAgua, tempComida, tempUtensilios, resPlasticoTemp;
   var dataLine = [
     { month: "jan", valor: restoMinimoPlastico * 31 },
     { month: "fev", valor: restoMinimoPlastico * (31 + 28) },
@@ -74,7 +80,6 @@ export default function calcularPlastico() {
     },
     { month: "dez", valor: restoMinimoPlastico * 365 },
   ];
-  let quantidade_cartoes_dia = (restoMinimoPlastico / 8680000000) * 100;
   return (
     <ContainerGradient>
       <ReducedMotionConfig mode="never" />
@@ -214,7 +219,7 @@ export default function calcularPlastico() {
                   (tempAgua[1]?.state ? 5000 : 0) +
                   (tempAgua[2]?.state ? 17500 : 0) +
                   (tempAgua[3]?.state ? 2 : 0)) *
-                litrosAgua +
+                  litrosAgua +
                 comidaPlastico * 100 +
                 ((tempComida[0]?.state ? 130000 : 0) +
                   (tempComida[1]?.state ? 150 : 0) +
@@ -269,12 +274,10 @@ export default function calcularPlastico() {
               <Text> {restPlatico}</Text>
             </Text>
 
-
             <View
               onLayout={(e) => {
                 const { width } = e.nativeEvent.layout;
                 setLargura(width * 0.9);
-
               }}
               style={{
                 height: "stretch",
@@ -284,10 +287,20 @@ export default function calcularPlastico() {
                 borderWidth: 1,
                 padding: 20,
                 backgroundColor: "#14171C",
-                boxShadow: "0px 0px 8px 1px cyan"
+                boxShadow: "0px 0px 8px 1px cyan",
               }}
             >
-              <Text style={[estilo.textito, { backgroundColor: "white", borderRadius: 10, color: "black", textAlign: "center" }]}>
+              <Text
+                style={[
+                  estilo.textito,
+                  {
+                    backgroundColor: "white",
+                    borderRadius: 10,
+                    color: "black",
+                    textAlign: "center",
+                  },
+                ]}
+              >
                 Quantidade de plastico por dia geral:
               </Text>
               <PieChart
@@ -323,7 +336,17 @@ export default function calcularPlastico() {
                 backgroundColor: "#14171C",
               }}
             >
-              <Text style={[estilo.textito, { backgroundColor: "white", borderRadius: 10, color: "black", textAlign: "center" }]}>
+              <Text
+                style={[
+                  estilo.textito,
+                  {
+                    backgroundColor: "white",
+                    borderRadius: 10,
+                    color: "black",
+                    textAlign: "center",
+                  },
+                ]}
+              >
                 Quantidade de plastico por mes do que sobrou no seu corpo:
               </Text>
               <LineChart
@@ -357,7 +380,6 @@ export default function calcularPlastico() {
             </View>
             <View
               style={{
-
                 height: "stretch",
                 minWidth: "90%",
                 maxWidth: "90%",
@@ -365,12 +387,20 @@ export default function calcularPlastico() {
                 borderWidth: 1,
                 padding: 20,
                 backgroundColor: "#14171C",
-                boxShadow: "0px 0px 8px 1px cyan"
-
+                boxShadow: "0px 0px 8px 1px cyan",
               }}
             >
-              <Text style={[estilo.textito, { backgroundColor: "white", borderRadius: 10, color: "black", textAlign: "center" }]}>
-
+              <Text
+                style={[
+                  estilo.textito,
+                  {
+                    backgroundColor: "white",
+                    borderRadius: 10,
+                    color: "black",
+                    textAlign: "center",
+                  },
+                ]}
+              >
                 Quantidade de plastico em kg em base do seu peso(kg)
               </Text>
               <FontAwesome6
@@ -399,12 +429,22 @@ export default function calcularPlastico() {
                 padding: 20,
                 borderRadius: 10,
                 backgroundColor: "#14171C",
-                boxShadow: "0px 0px 8px 1px cyan"
-
+                boxShadow: "0px 0px 8px 1px cyan",
               }}
             >
-              <Text style={[estilo.textito, { backgroundColor: "white", borderRadius: 10, color: "black", textAlign: "center" }]}>
-                O plástico acumulado no seu corpo equivale a quantos cartões de crédito:
+              <Text
+                style={[
+                  estilo.textito,
+                  {
+                    backgroundColor: "white",
+                    borderRadius: 10,
+                    color: "black",
+                    textAlign: "center",
+                  },
+                ]}
+              >
+                O plástico acumulado no seu corpo equivale a quantos cartões de
+                crédito:
               </Text>
               <AntDesign
                 name="credit-card"

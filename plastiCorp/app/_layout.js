@@ -3,9 +3,11 @@ import FontAwesome6 from "@expo/vector-icons/FontAwesome6";
 import { Image } from "expo-image";
 import { Entypo } from "@expo/vector-icons";
 
+
 export default function Layout() {
   return (
     <Tabs
+      backBehavior="firstRoute"
       screenOptions={{
         animation: "fade",
         transitionSpec: {
@@ -44,7 +46,7 @@ export default function Layout() {
         }}
       />
       <Tabs.Screen
-        name="Gemini"
+        name="Chat"
         options={{
           tabBarStyle: {
             backgroundColor: "#0F172A",
@@ -67,7 +69,7 @@ export default function Layout() {
         }}
       />
       <Tabs.Screen
-        name="calcularPlastico"
+        name="CalcularPlastico"
         options={{
           tabBarStyle: {
             backgroundColor: "#0F172A",
