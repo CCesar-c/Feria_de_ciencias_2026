@@ -1,30 +1,22 @@
-import { GoogleGenAI } from "@google/genai";
 import { useRef, useState } from "react";
 import {
   View,
-  Text,
   ScrollView,
   Keyboard,
-  Image,
   useWindowDimensions,
 } from "react-native";
 import AntDesign from "@expo/vector-icons/AntDesign";
 import ContainerGradient from "../simple_code/ContainerGradient";
 import Input from "../components/Input";
 import Botao from "../components/Botao";
-import estilo from "../style/global";
 import CardChat from "../simple_code/CardChat";
+import GestorModelos from "../simple_code/GestorModelos";
 
-const ai = new GoogleGenAI({
-  apiKey: process.env.EXPO_PUBLIC_Gemini_key || "",
-});
-
-export default function Gemini() {
-  const { height } = useWindowDimensions();
-
+export default function Chat() {
   Keyboard.addListener("keyboardDidShow", () => setEscrevendo(true));
   Keyboard.addListener("keyboardDidHide", () => setEscrevendo(false));
 
+  const { height } = useWindowDimensions();
   const [pergunta, setPergunta] = useState("");
   const [resposta, setResposta] = useState([
     {
@@ -43,30 +35,10 @@ export default function Gemini() {
   const [escrevendo, setEscrevendo] = useState(false);
   const inputRef = useRef(null);
 
-  async function askgemini() {
-    try {
-      const respons = await ai.models.generateContent({
-        model: "gemini-3.5-flash-lite",
-        contents: [pergunta],
-        config: {
-          thinkingConfig: {
-            thinkingLevel: "MINIMAL",
-          },
-          systemInstruction:
-            "Voce vai ser um professor que explicara de forma simple y solida sobre: residuos, reciclagem y microplasticos, etc..",
-        },
-      });
-      console.log(respons);
 
-      if (respons && respons.text) {
-        setResposta([...resposta, respons]);
-      }
-      inputRef.current?.clear();
-
-    } catch (error) {
-      console.error("Erro ao chamar o Gemini:", error);
-    }
-  }
+  // if (respons && respons.text) {
+  //   setResposta([...resposta, respons]);
+  // }
 
   return (
     <ContainerGradient>
@@ -135,7 +107,8 @@ export default function Gemini() {
             borderRadius: 100,
           }}
           onPress={() => {
-            askgemini();
+            inputRef.current?.clear(); // limpia el como se llama... a el placeholder XD
+            GestorModelos(pergunta)
           }}
           children={
             <AntDesign name="arrow-up" size={24} color="rgba(2, 89, 48, 1.0)" />
